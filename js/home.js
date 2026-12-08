@@ -52,9 +52,14 @@
     const big = isUp
       ? date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
       : `${ORD[sel]} Sunday`;
-    const sub = isUp
+    let sub = isUp
       ? `The ${ORD[sel]} Sunday of the month`
       : (sel === 4 ? 'Months with five Sundays only' : 'Every month');
+    // The Lord's Supper: evening worship on the 3rd Sunday of February, May, August and November.
+    if (sel === 2) {
+      if (!isUp) sub += '. Lord’s Supper in February, May, August and November';
+      else if ([1, 4, 7, 10].includes(date.getMonth())) sub += '. Lord’s Supper at evening worship';
+    }
 
     // Read the services straight from the chosen card so the HTML stays the single source.
     const rows = [...suns[sel].querySelectorAll('.home-rail li')].map((li) => {

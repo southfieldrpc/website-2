@@ -800,6 +800,23 @@
   background: var(--paper);
 }
 
+:root[data-style~="classic"] .worship-q a {
+  color: var(--primary);
+}
+
+:root[data-style~="classic"] .worship-quote {
+  border-left-color: var(--secondary-ink);
+  font-style: italic;
+}
+
+:root[data-style~="classic"] .worship-list li::before {
+  border-radius: 0;
+  transform: rotate(45deg);
+  width: 0.4rem;
+  height: 0.4rem;
+  background: var(--secondary-ink);
+}
+
 @media (max-width: 900px) {
   :root[data-style~="classic"] .worship-hero {
     grid-template-columns: minmax(0, 1fr);

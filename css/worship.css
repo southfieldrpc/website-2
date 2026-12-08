@@ -164,6 +164,78 @@
   border-radius: 0 10px 10px 0; 
 }
 
+.worship-q a {
+  color: var(--text-accent);
+  text-underline-offset: 3px;
+}
+
+.worship-q a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.worship-q a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Scripture passages and quoted writers */
+.worship-quote {
+  margin: 0 0 1.5rem;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  border-left: 2px solid var(--rule);
+  font-family: var(--display);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.worship-quote p:last-child {
+  margin-bottom: 0;
+}
+
+/* Scripture examples and historical surveys */
+.worship-list {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.worship-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.worship-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.7em;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--text-accent);
+}
+
+/* Recommended reading and listening */
+.worship-reading {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.worship-reading li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.98rem;
+  color: var(--text-muted);
+}
+
+.worship-reading a {
+  font-weight: 600;
+}
+
 .worship-steps {
   margin: 1.5rem 0 0;
   padding: 0;
