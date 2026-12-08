@@ -1,0 +1,78 @@
+/* 404 page (404.html): the catechism question card. The header and section come from resource.css. */
+
+.not-found-q {
+  max-width: 46rem;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  border-top: 3px solid var(--primary);
+  background: var(--surface);
+}
+
+.not-found-q__label {
+  margin: 0 0 1rem;
+  font: 600 0.8rem var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-accent);
+}
+
+.resource-section .not-found-q__question {
+  max-width: none;
+  margin: 0 0 1.25rem;
+  font: 400 clamp(1.9rem, 4vw, 2.75rem)/1.1 var(--display-secondary);
+}
+
+.not-found-q__answer {
+  margin: 0;
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  line-height: 1.65;
+}
+
+.not-found-q__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin: 2rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font: 600 0.95rem var(--sans);
+}
+
+.not-found-q__next {
+  padding: 0.75rem 1.4rem;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--text-light);
+  font: inherit;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.not-found-q__next:hover {
+  background: transparent;
+  color: var(--primary);
+}
+
+.not-found-q__next:focus-visible,
+.not-found-q__actions a:focus-visible,
+.not-found-home a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.not-found-q__actions a,
+.not-found-home a {
+  color: var(--text-accent);
+  text-underline-offset: 4px;
+}
+
+.not-found-home {
+  margin: 2.5rem 0 0;
+  font: 400 1.05rem/1.6 var(--sans);
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found-q__next { transition: none; }
+}
