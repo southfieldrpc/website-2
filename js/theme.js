@@ -2,8 +2,7 @@
    Loaded in <head> on every page. Two independent settings:
    - Colors (<html data-theme>): palettes live in css/site.css.
    - Style (<html data-style>): fonts and other non-color looks. Classic Type lives in css/style-classic-type.css,
-     which only the preview pages load (index, our-denomination, scriptural-doctrine). Classic
-     ("classic-type classic") adds css/style-classic.css on top of it.
+     which every page loads. Classic ("classic-type classic") adds css/style-classic.css on top of it.
    ?theme=oxblood and ?style=classic (or classic-type) in a URL also set them. */
 (() => {
   const SETTINGS = [
@@ -14,9 +13,9 @@
       label: 'Style',
       options: [
         { id: 'modern', name: 'Modern' },
-        { id: 'classic-type', name: 'Classic Type (preview)' },
+        { id: 'classic-type', name: 'Classic Type' },
         // Full Classic builds on Classic Type, so it sets both words: [data-style~="classic-type"] still matches.
-        { id: 'classic', name: 'Classic (preview)', value: 'classic-type classic' },
+        { id: 'classic', name: 'Classic', value: 'classic-type classic' },
       ],
     },
     {

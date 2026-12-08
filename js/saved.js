@@ -1,11 +1,17 @@
-/* How Can I Be Saved? page: scroll reveals, the earthquake, mirror cards, the sunrise, the great exchange, and the progress rail. */
+/* How Can I Be Saved? page: scroll reveals, the earthquake, mirror cards, the sunrise, the great exchange, and the progress rail.
+   The Classic style (css/style-classic.css) is a plain version of the page: there, as with reduced motion,
+   nothing here moves and the exchange shows its finished state. */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  const classic = () => (root.dataset.style || '').split(' ').includes('classic');
+  const calm = () => reduce || classic();
   const clamp = (n) => Math.min(1, Math.max(0, n));
 
   // Reveal on scroll. Reaching Acts 16:26 shakes the story once.
   const reveals = [...document.querySelectorAll('[data-reveal]')];
   const quake = (beat) => {
+    if (calm()) return;
     const wrap = beat.closest('.saved-story')?.querySelector('.saved-wrap');
     if (!wrap) return;
     setTimeout(() => {
@@ -43,10 +49,18 @@
   const themed = [...document.querySelectorAll('[data-nav-theme]')];
 
   // The exchange pins and animates only when motion is welcome; otherwise it shows its finished state.
-  if (exchange) {
-    if (reduce) exchange.classList.add('is-done');
-    else exchange.classList.add('is-live');
+  function setExchangeMode() {
+    if (!exchange) return;
+    const still = calm();
+    exchange.classList.toggle('is-live', !still);
+    exchange.classList.toggle('is-done', still); // update() sets it again once the scroll reaches the end
+    if (still) {
+      exchange.style.removeProperty('--m');
+      exchange.style.removeProperty('--arc');
+      delete exchange.dataset.step;
+    }
   }
+  setExchangeMode();
 
   let ticking = false;
 
@@ -54,20 +68,22 @@
     ticking = false;
     const vh = innerHeight;
 
+    const still = calm();
+
     // Stars drift slower than the page.
-    if (sky && !reduce) {
+    if (sky && !still) {
       const r = hero.getBoundingClientRect();
       if (r.bottom > 0) sky.style.setProperty('--sky-shift', (-r.top * 0.35).toFixed(1));
     }
 
     // The sun climbs as the dawn section scrolls into view.
-    if (dawn && !reduce) {
+    if (dawn && !still) {
       const r = dawn.getBoundingClientRect();
       dawn.style.setProperty('--rise', clamp((vh - r.top) / (r.height * 0.8)).toFixed(3));
     }
 
     // 2 Cor. 5:21: sin and righteousness trade places across the pinned stage.
-    if (exchange && !reduce) {
+    if (exchange && !still) {
       const r = exchange.getBoundingClientRect();
       const p = clamp(-r.top / (r.height - vh));
       const m = clamp((p - 0.1) / 0.68);
@@ -97,5 +113,7 @@
   const schedule = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
+  // The style picker (js/theme.js) can switch Classic on or off while the page is open.
+  new MutationObserver(() => { setExchangeMode(); schedule(); }).observe(root, { attributeFilter: ['data-style'] });
   update();
 })();

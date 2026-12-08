@@ -1,9 +1,8 @@
-/* Classic Type style (preview): the type and small details of Jonathon's mockup (jonathons-srpc-site-claude.html)
+/* Classic Type style: the type and small details of Jonathon's mockup (jonathons-srpc-site-claude.html)
    on the current layouts. Active when js/theme.js sets <html data-style="classic-type">, and also under the
    full Classic style ("classic-type classic"), which builds on this file. No layouts change here, and there are
    no colors of its own: colors always come from the palette tokens in css/site.css (Navy is the mockup's).
-   Loaded only by the preview pages: index.html, our-denomination.html, scriptural-doctrine.html.
-   Those pages also request Cormorant Infant in their Google Fonts link. */
+   Loaded by every page, which also requests Cormorant Infant in its Google Fonts link. */
 
 /* ---------- Type ---------- */
 
