@@ -419,7 +419,8 @@
   background: var(--wash);
 }
 
-#schedule {
+#schedule,
+#lords-supper {
   scroll-margin-top: var(--site-nav-h);
 }
 
