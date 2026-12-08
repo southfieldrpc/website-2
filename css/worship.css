@@ -43,9 +43,6 @@
 
 .worship-hero__credit cite { font-style: italic; }
 
-/* Framed copy of the painting: only the Classic style shows it (css/style-classic.css). */
-.worship-art { display: none; }
-
 .worship-hero__inner {
   width: min(100%, 72rem);
   margin-inline: auto;
