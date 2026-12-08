@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/nav.css">
   <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/schedule.css">
   <link rel="stylesheet" href="css/style-classic-type.css">
   <link rel="stylesheet" href="css/style-classic.css">
 </head>
@@ -42,7 +43,7 @@
             <li><a class="site-nav__sublink" href="pages/how-can-i-be-saved.html">How Can I Be Saved?</a></li>
           </ul>
         </li>
-        <li class="site-nav__item"><a class="site-nav__link" href="#worship">Worship With Us</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="pages/worship-with-us.html">Worship With Us</a></li>
         <li class="site-nav__item site-nav__item--dropdown site-nav__item--right">
           <button class="site-nav__link" type="button" aria-expanded="false" aria-controls="site-menu-sermons">Sermons <span class="site-nav__caret" aria-hidden="true"></span></button>
           <ul class="site-nav__dropdown" id="site-menu-sermons">
@@ -186,7 +187,8 @@
       </div>
     </section>
 
-    <!-- Worship schedule. js/home.js marks the upcoming Sunday and fills the summary card. -->
+    <!-- Worship schedule (styled by css/schedule.css). js/schedule.js marks the upcoming Sunday and fills the summary card.
+         The same schedule is on pages/worship-with-us.html: change both. -->
     <!-- TODO: confirm the midday activities and the Bible study nights; they come from the design mockup, not from the church. -->
 
     <section class="home-sched" id="worship" aria-labelledby="sched-title" data-nav-theme="light">
@@ -249,6 +251,8 @@
           <li><i class="home-dot home-dot--meal"></i> Fellowship meal</li>
         </ul>
 
+        <p class="home-sched__more"><a href="pages/worship-with-us.html">About our worship, the Lord’s Supper and communion interviews</a></p>
+
         <div class="home-midweek">
           <h3>Regional Bible Studies</h3>
           <p class="home-midweek__days" aria-label="Wednesdays and Thursdays"><span>Wed</span><span>Thu</span></p>
@@ -302,5 +306,6 @@
   <script src="js/site.js"></script>
   <script src="js/nav-theme.js"></script>
   <script src="js/home.js"></script>
+  <script src="js/schedule.js"></script>
 </body>
 </html>

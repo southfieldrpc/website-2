@@ -412,3 +412,22 @@
 .article-body .article-note p:last-child {
   margin-bottom: 0;
 }
+
+/* ---------- Worship With Us ---------- */
+
+.resource-section--wash {
+  background: var(--wash);
+}
+
+#schedule {
+  scroll-margin-top: var(--site-nav-h);
+}
+
+.resource-subhead {
+  margin: 3rem 0 1.25rem;
+  font: 400 clamp(1.75rem, 3.5vw, 2.4rem)/1.1 var(--display-secondary);
+}
+
+.worship-checks {
+  max-width: 44rem;
+}
